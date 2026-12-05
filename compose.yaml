@@ -1,0 +1,12 @@
+services:
+  estimate:
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    environment:
+      API_USER: "${API_USER:-student}"
+      API_SECRET: "${API_SECRET:-}"
+      MAX_BODY_BYTES: "${MAX_BODY_BYTES:-8192}"
+      MODEL_PATH: /models/price.pt
+    volumes:
+      - ./artifacts:/models:ro

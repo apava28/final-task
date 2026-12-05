@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оценка квартиры</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script>
+</head><body><main>
+<header><strong>Оценка жилья</strong><a href="/info" target="_blank">Данные API ↗</a></header>
+<h1>Сколько стоит квартира?</h1><p class="intro">Укажите характеристики квартиры, чтобы получить оценку цены и диапазон прогноза.</p>
+<div class="layout"><section class="card"><h2>Параметры квартиры</h2><form id="flat"><div class="fields">
+<label>Город<select name="city" required><option value="" selected disabled>Выберите город</option>{% for key,name in cities.items() %}<option value="{{ key }}">{{ name }}</option>{% endfor %}</select></label>
+<label>Состояние<select name="repair" required><option value="" selected disabled>Выберите состояние</option>{% for key,name in repairs.items() %}<option value="{{ key }}">{{ name }}</option>{% endfor %}</select></label>
+{% for key,label in [('m2','Площадь, м²'),('rooms','Комнат'),('floor','Этаж'),('all_floor','Этажей в доме')] %}
+<label>{{ label }}<input required type="number" name="{{ key }}" min="{{ limits[key][0] }}" max="{{ limits[key][1] }}" step="{{ 'any' if key == 'm2' else '1' }}" placeholder="{{ limits[key][0] }}–{{ limits[key][1] }}"></label>
+{% endfor %}</div>
+<button id="calc">Рассчитать стоимость</button><button type="button" class="link" id="example">Заполнить пример</button></form></section>
+<section class="result" aria-live="polite"><h2>Прогноз стоимости</h2><p id="status">Заполните форму и нажмите «Рассчитать стоимость».</p>
+<div id="answer" hidden><div id="amount"></div><p id="unit"></p><hr><h3>90%-й прогнозный интервал</h3><div id="range"></div>
+<p class="note">На тестовой выборке в такой диапазон попали 90,1% цен.</p></div></section></div>
+<footer>Учебная модель · 4 000 квартир · 5 городов</footer>
+</main><dialog id="access"><form id="login"><h2>Доступ к модели</h2><p>Введите данные для API. Пароль указан в терминале или задан через API_SECRET.</p>
+<label>Логин<input required name="username" value="{{ username }}" autocomplete="username"></label>
+<label>Пароль<input required name="pwd" type="password" autocomplete="current-password"></label>
+<div class="actions"><button type="button" id="cancel" class="link">Отмена</button><button>Рассчитать</button></div></form></dialog></body></html>
